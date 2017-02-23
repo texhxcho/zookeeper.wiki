@@ -152,6 +152,14 @@ bin/kafka-console-producer.sh --broker-list localhost:9091 --topic test
 
 bin/kafka-console-consumer.sh --bootstrap-server localhost:9093 --from-beginning --topic test
 
+# Fault-Tolerance
+bin/kafka-topics.sh --describe --zookeeper localhost:3001 --topic test
+
+ps aux | grep server-1.properties
+
+kill -9 pid
+
+bin/kafka-topics.sh --describe --zookeeper localhost:3001 --topic test
 
 
 * http://kafka.apache.org/quickstart
