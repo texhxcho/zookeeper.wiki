@@ -86,14 +86,14 @@ bin/zookeeper-server-start.sh config/zookeeper-3003.properties
 
 
 # kafka 클러스터 구축
-
+## 설정 파일 복사
 cp config/server.properties config/server-1.properties
 
 cp config/server.properties config/server-2.properties
 
 cp config/server.properties config/server-3.properties
 
-
+## kafka 1번 인스턴스 설정
 vi config/server-1.properties
 
 broker.id=1
@@ -104,7 +104,7 @@ log.dirs=/tmp/kafka-logs-1
 
 zookeeper.connect=localhost:3001,localhost:3002,localhost:3003
 
-
+## kafka 2번 인스턴스 설정
 vi config/server-2.properties
 
 broker.id=2
@@ -115,6 +115,23 @@ log.dirs=/tmp/kafka-logs-2
 
 zookeeper.connect=localhost:3001,localhost:3002,localhost:3003
 
+## kafka 3번 인스턴스 설정
+vi config/server-3.properties
+
+broker.id=3
+
+listeners=PLAINTEXT://:9093
+
+log.dirs=/tmp/kafka-logs-3
+
+zookeeper.connect=localhost:3001,localhost:3002,localhost:3003
+
+## kafka 실행
+bin/kafka-server-start.sh config/server-1.properties
+
+bin/kafka-server-start.sh config/server-2.properties
+
+bin/kafka-server-start.sh config/server-3.properties
 
 # topic 생성
 
