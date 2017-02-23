@@ -8,14 +8,18 @@ Znode 라고 불리우며 디렉토리 구조로 데이터를 저장한다.
 
 # 설치 및 실행
 다운로드 : http://www.apache.org/dyn/closer.cgi/zookeeper/
+
 서버실행 : bin/zkServer.sh start
+
 CLI 실행 : bin/zkCli.sh -server 127.0.0.1:2181
 
 # 기본 사용법
 ls /
  
 노드 생성 : create /test_node1 node1
+
                 create /test_node2 node2
+
                 create /test_node1/child_node1 child1
  
 노드 정보 : get /test_node1
