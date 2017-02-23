@@ -1,3 +1,67 @@
+# zookeeper 클러스터 구축
+
+mkdir zookeeper
+mkdir zookeeper/3001
+mkdir zookeeper/3002
+mkdir zookeeper/3003
+
+cp config/zookeeper.properties config/zookeeper-3001.properties
+
+vi config/zookeeper-3001.properties
+dataDir=/Users/1500136/Downloads/kafka_2.11-0.10.2.0/zookeeper/3001
+clientPort=3001
+initLimit=5
+syncLimit=2
+server.1=localhost:2888:3888
+server.2=localhost:2889:3889
+server.3=localhost:2890:3890
+
+cp config/zookeeper.properties config/zookeeper-3002.properties
+
+vi config/zookeeper-3002.properties
+dataDir=/Users/1500136/Downloads/kafka_2.11-0.10.2.0/zookeeper/3002
+clientPort=3002
+initLimit=5
+syncLimit=2
+server.1=localhost:2888:3888
+server.2=localhost:2889:3889
+server.3=localhost:2890:3890
+
+mkdir zookeeper
+mkdir zookeeper/3001
+mkdir zookeeper/3002
+mkdir zookeeper/3003
+
+cp config/zookeeper.properties config/zookeeper-3002.properties
+
+vi config/zookeeper-3003.properties
+dataDir=/Users/1500136/Downloads/kafka_2.11-0.10.2.0/zookeeper/3003
+clientPort=3003
+initLimit=5
+syncLimit=2
+server.1=localhost:2888:3888
+server.2=localhost:2889:3889
+server.3=localhost:2890:3890
+
+echo 1 > zookeeper/3001/myid
+echo 2 > zookeeper/3002/myid
+echo 3 > zookeeper/3003/myid
+
+bin/zookeeper-server-start.sh config/zookeeper-3001.properties
+bin/zookeeper-server-start.sh config/zookeeper-3002.properties
+bin/zookeeper-server-start.sh config/zookeeper-3003.properties
+
+# kafka 클러스터 구축
+cp config/server.properties config/server-1.properties
+cp config/server.properties config/server-2.properties
+cp config/server.properties config/server-3.properties
+
+config/server-1.properties
+broker.id=1
+listeners=PLAINTEXT://:9091
+log.dirs=/tmp/kafka-logs-1
+zookeeper.connect=localhost:3001,localhost:3002,localhost:3003
+
 # topic 생성
 bin/kafka-topics.sh --create --zookeeper localhost:3001 --replication-factor 3 --partitions 4 --topic test
 
