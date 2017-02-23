@@ -1,3 +1,5 @@
+![kafka-구성](http://mmlac-blog.s3.amazonaws.com/2013/09/Three-Node-Kafka-Infrastructure.jpg)
+
 # zookeeper 클러스터 구축
 
 ### zookeeper 데이터 디렉터리 생성
@@ -152,7 +154,7 @@ bin/kafka-console-producer.sh --broker-list localhost:9091 --topic test
 
 bin/kafka-console-consumer.sh --bootstrap-server localhost:9093 --from-beginning --topic test
 
-# Fault-Tolerance
+# Fault-Tolerance(장애허용시스템)
 bin/kafka-topics.sh --describe --zookeeper localhost:3001 --topic test
 
 ps aux | grep server-1.properties
