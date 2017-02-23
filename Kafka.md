@@ -145,3 +145,7 @@ bin/kafka-topics.sh --describe --zookeeper localhost:3002 --topic test
 bin/kafka-topics.sh --describe --zookeeper localhost:3003 --topic test
 
 
+
+
+
+* http://kafka.apache.org/quickstart
