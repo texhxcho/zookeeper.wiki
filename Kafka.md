@@ -144,7 +144,13 @@ bin/kafka-topics.sh --describe --zookeeper localhost:3002 --topic test
 
 bin/kafka-topics.sh --describe --zookeeper localhost:3003 --topic test
 
+bin/zkCli.sh -server localhost:3002
 
+
+# Producer/Consumer
+bin/kafka-console-producer.sh --broker-list localhost:9091 --topic test
+
+bin/kafka-console-consumer.sh --bootstrap-server localhost:9093 --from-beginning --topic test
 
 
 
