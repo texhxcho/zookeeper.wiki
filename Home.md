@@ -21,6 +21,7 @@ ls /
 create /test_node2 node2
 
 create /test_node1/child_node1 child1
+
  
 노드 정보 : get /test_node1
 
@@ -40,7 +41,9 @@ dataVersion : 노드 데이터에 대한 버전이다. 데이터가 변경되면
 
 numChildren : 노드가 가지고 있는 하위 디렉토리의 갯수
 
+
 노드 삭제 : delet /test_node2
+
  
 데이터 변경 : set /test_node1/child_node1 child1_modify
 
@@ -49,10 +52,13 @@ get /test_node1/child_node1
 # Watch
 Watch 를 걸고 : ls /test_node1 watch
 
+
 다른 Cli 실행 : bin/zkCli.sh -server 127.0.0.1:2181
 
 delete /test_node1/child_node1
  
  
+
+
 
 참조 : http://bcho.tistory.com/1016
