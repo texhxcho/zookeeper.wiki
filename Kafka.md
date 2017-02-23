@@ -1,6 +1,6 @@
 # zookeeper 클러스터 구축
 
-1. zookeeper 데이터 디렉터리 생성
+## zookeeper 데이터 디렉터리 생성
 mkdir zookeeper
 
 mkdir zookeeper/3001
@@ -9,7 +9,7 @@ mkdir zookeeper/3002
 
 mkdir zookeeper/3003
 
-
+## zookeeper 1번 인스턴스 설정
 cp config/zookeeper.properties config/zookeeper-3001.properties
 
 
@@ -29,7 +29,7 @@ server.2=localhost:2889:3889
 
 server.3=localhost:2890:3890
 
-
+## zookeeper 2번 인스턴스 설정
 cp config/zookeeper.properties config/zookeeper-3002.properties
 
 
@@ -50,16 +50,8 @@ server.2=localhost:2889:3889
 server.3=localhost:2890:3890
 
 
-mkdir zookeeper
-
-mkdir zookeeper/3001
-
-mkdir zookeeper/3002
-
-mkdir zookeeper/3003
-
-
-cp config/zookeeper.properties config/zookeeper-3002.properties
+## zookeeper 3번 인스턴스 설정
+cp config/zookeeper.properties config/zookeeper-3003.properties
 
 vi config/zookeeper-3003.properties
 
@@ -77,7 +69,7 @@ server.2=localhost:2889:3889
 
 server.3=localhost:2890:3890
 
-
+## 인스턴스 id 파일 생성
 echo 1 > zookeeper/3001/myid
 
 echo 2 > zookeeper/3002/myid
@@ -85,6 +77,7 @@ echo 2 > zookeeper/3002/myid
 echo 3 > zookeeper/3003/myid
 
 
+## zookeeper 실행
 bin/zookeeper-server-start.sh config/zookeeper-3001.properties
 
 bin/zookeeper-server-start.sh config/zookeeper-3002.properties
