@@ -1,6 +1,6 @@
 # zookeeper 클러스터 구축
 
-## zookeeper 데이터 디렉터리 생성
+### zookeeper 데이터 디렉터리 생성
 mkdir zookeeper
 
 mkdir zookeeper/3001
@@ -9,7 +9,7 @@ mkdir zookeeper/3002
 
 mkdir zookeeper/3003
 
-## zookeeper 1번 인스턴스 설정
+### zookeeper 1번 인스턴스 설정
 cp config/zookeeper.properties config/zookeeper-3001.properties
 
 
@@ -29,7 +29,7 @@ server.2=localhost:2889:3889
 
 server.3=localhost:2890:3890
 
-## zookeeper 2번 인스턴스 설정
+### zookeeper 2번 인스턴스 설정
 cp config/zookeeper.properties config/zookeeper-3002.properties
 
 
@@ -50,7 +50,7 @@ server.2=localhost:2889:3889
 server.3=localhost:2890:3890
 
 
-## zookeeper 3번 인스턴스 설정
+### zookeeper 3번 인스턴스 설정
 cp config/zookeeper.properties config/zookeeper-3003.properties
 
 vi config/zookeeper-3003.properties
@@ -69,7 +69,7 @@ server.2=localhost:2889:3889
 
 server.3=localhost:2890:3890
 
-## 인스턴스 id 파일 생성
+### 인스턴스 id 파일 생성
 echo 1 > zookeeper/3001/myid
 
 echo 2 > zookeeper/3002/myid
@@ -77,7 +77,7 @@ echo 2 > zookeeper/3002/myid
 echo 3 > zookeeper/3003/myid
 
 
-## zookeeper 실행
+### zookeeper 실행
 bin/zookeeper-server-start.sh config/zookeeper-3001.properties
 
 bin/zookeeper-server-start.sh config/zookeeper-3002.properties
@@ -86,14 +86,14 @@ bin/zookeeper-server-start.sh config/zookeeper-3003.properties
 
 
 # kafka 클러스터 구축
-## 설정 파일 복사
+### 설정 파일 복사
 cp config/server.properties config/server-1.properties
 
 cp config/server.properties config/server-2.properties
 
 cp config/server.properties config/server-3.properties
 
-## kafka 1번 인스턴스 설정
+### kafka 1번 인스턴스 설정
 vi config/server-1.properties
 
 broker.id=1
@@ -104,7 +104,7 @@ log.dirs=/tmp/kafka-logs-1
 
 zookeeper.connect=localhost:3001,localhost:3002,localhost:3003
 
-## kafka 2번 인스턴스 설정
+### kafka 2번 인스턴스 설정
 vi config/server-2.properties
 
 broker.id=2
@@ -115,7 +115,7 @@ log.dirs=/tmp/kafka-logs-2
 
 zookeeper.connect=localhost:3001,localhost:3002,localhost:3003
 
-## kafka 3번 인스턴스 설정
+### kafka 3번 인스턴스 설정
 vi config/server-3.properties
 
 broker.id=3
@@ -126,7 +126,7 @@ log.dirs=/tmp/kafka-logs-3
 
 zookeeper.connect=localhost:3001,localhost:3002,localhost:3003
 
-## kafka 실행
+### kafka 실행
 bin/kafka-server-start.sh config/server-1.properties
 
 bin/kafka-server-start.sh config/server-2.properties
