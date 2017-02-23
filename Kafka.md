@@ -1,6 +1,24 @@
+# Kafka 는?
+LinkedIn 에서 개발된 분산 메시징 시스템
+
 # Kafka Cluster With Zookeeper
 
 ![kafka-구성](http://mmlac-blog.s3.amazonaws.com/2013/09/Three-Node-Kafka-Infrastructure.jpg)
+
+Broker 는 topic 을 기준으로 메시지를 관리한다.
+
+Producer 는 topic 의 메시지를 Broker 에게 전달하여 쌓고, topic 을 구독하는 Consumer 가 메시지를 가져가서 처리한다.
+
+TPS 매우 우수
+
+메시지를 기본적으로 메모리에 저장하지 않고 파일시스템에 저장한다.(Zero-Copy)
+
+
+# Performance
+## Producer
+![](http://cfile27.uf.tistory.com/image/23441B445509177A1F0983)
+## Consumer
+![](http://cfile21.uf.tistory.com/image/217D7945550917BD0BA936)
 
 # zookeeper 클러스터 구축
 
